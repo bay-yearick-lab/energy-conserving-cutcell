@@ -1,0 +1,25 @@
+[project]
+name = "cutcell"
+version = "1.0.0"
+description = "Energy-conserving cut-cell finite volume operators: summation-by-parts gradient/divergence, symmetric Laplacian, skew-symmetric convection"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yong Yi Bay" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.11"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.7"]
+
+[dependency-groups]
+dev = ["pytest>=7"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cutcell"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
