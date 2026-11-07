@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or method, please cite it as below."
+title: "energy-conserving-cutcell: energy-conserving cut-cell finite volume method for incompressible Navier-Stokes"
+authors:
+  - family-names: Bay
+    given-names: Yong Yi
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/bay-yearick-lab/energy-conserving-cutcell"
+keywords:
+  - cut-cell
+  - immersed boundary
+  - finite volume
+  - summation-by-parts
+  - energy conservation
+  - incompressible Navier-Stokes
+preferred-citation:
+  type: article
+  title: "Energy Conserving Cut-cell Method for the Incompressible Navier-Stokes Equations"
+  authors:
+    - family-names: Bay
+      given-names: Yong Yi
+  year: 2026
+  notes: "Manuscript"
