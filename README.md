@@ -7,7 +7,6 @@
 [![tests](https://github.com/bay-yearick-lab/energy-conserving-cutcell/actions/workflows/tests.yml/badge.svg)](.github/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F9D8A.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3D5A80.svg)](pyproject.toml)
-[![Paper](https://img.shields.io/badge/paper-PDF-1B2A41.svg)](paper/article.pdf)
 
 Yong Yi Bay
 
@@ -48,7 +47,7 @@ A cut-cell finite volume method for the incompressible Navier-Stokes equations o
 
 **Cut-cell geometry.** The body is described by a signed distance function, combined with constructive solid geometry (union min, intersection max). Each Cartesian cell carries its fluid volume V, fluid face fractions A<sub>α</sub> and the cut-surface normal area C<sub>α</sub> = A<sub>α,i+½</sub> - A<sub>α,i-½</sub>, which satisfies a geometric conservation law by construction.
 
-**Summation by parts.** The gradient (staggered to faces) and the divergence (back to cell centres) are built from finite volume fluxes with the cut-surface contribution C<sub>α</sub>, and satisfy D = -G<sup>T</sup> exactly. The Laplacian L = D K M<sup>-1</sup> G, with M the diagonal staggered volumes, is therefore symmetric negative definite: viscous dissipation appears as a sink in the discrete kinetic energy budget.
+**Summation by parts.** The gradient (staggered to faces) and the divergence (back to cell centres) are built from finite volume fluxes with the cut-surface contribution C<sub>α</sub>, and satisfy D = -G<sup>T</sup> exactly. The Laplacian L = D M<sup>-1</sup> G, with M the diagonal staggered volumes, is therefore symmetric negative definite: viscous dissipation appears as a sink in the discrete kinetic energy budget.
 
 **Skew-symmetric convection.** Convection is written in divergence form with central interpolation, plus half the local continuity residual. In this form the operator is skew-symmetric, ⟨C(u)v, w⟩ = -⟨v, C(u)w⟩, for Dirichlet boundaries and arbitrary cut fluxes; when the discrete continuity equation holds, the divergence, advective and skew-symmetric forms coincide. Mass, momentum and kinetic energy are conserved, and the energy method gives stability for any geometry without tuning parameters.
 
@@ -73,7 +72,6 @@ A cut-cell finite volume method for the incompressible Navier-Stokes equations o
 | Matrix-free spectrum, ARPACK implicitly restarted Arnoldi | [`src/arpacking.f90`](src/arpacking.f90) |
 | Dense full spectrum, LAPACK DGEEV | [`src/lapacking.f90`](src/lapacking.f90) |
 | Exact tilted-channel solutions and L<sub>∞</sub>, L<sub>1</sub>, L<sub>2</sub> error norms | [`src/mms_cc.f90`](src/mms_cc.f90) |
-| Derivations, proofs, all numerical tests | [`paper/article.tex`](paper/article.tex) |
 
 ## Layout
 
@@ -83,7 +81,6 @@ energy-conserving-cutcell/
 ├── tests/         pytest validation: SBP, symmetry, definiteness, skew-symmetry, energy
 ├── benchmarks/    operator and solver cost (bench_operators.py, results.md)
 ├── src/           Fortran cut-cell solver modules (PETSc, SLEPc, ARPACK, LAPACK)
-├── paper/         manuscript: article.tex, article.pdf, figures, bibliography
 ├── data/          result tables (JSON) and simulation renderings used by the figures
 ├── assets/        README figures
 ├── tools/         make_readme_assets.py, lab.mplstyle
@@ -101,7 +98,6 @@ make verify                  # about one second
 make test                    # 19 validation tests
 make bench                   # writes benchmarks/results.md
 make figures                 # rebuilds assets/ from data/
-make paper                   # pdflatex + bibtex
 ```
 
 Expected output of `make verify`:

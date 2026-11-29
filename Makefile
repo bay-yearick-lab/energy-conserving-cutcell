@@ -1,6 +1,6 @@
 PY ?= uv run python
 
-.PHONY: verify test bench figures paper
+.PHONY: verify test bench figures
 
 verify:            ## headline checks: SBP, symmetry, skew-symmetry, energy conservation
 	$(PY) -m cutcell.verify --json data/verify_results.json
@@ -13,6 +13,3 @@ bench:             ## operator / solver cost table -> benchmarks/results.md
 
 figures:           ## README figures from data/
 	$(PY) tools/make_readme_assets.py
-
-paper:             ## manuscript PDF
-	$(MAKE) -C paper
