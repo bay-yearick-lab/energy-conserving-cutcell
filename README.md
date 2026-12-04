@@ -10,6 +10,8 @@
 
 Yong Yi Bay
 
+*Research code developed at UIUC/NCSA, 2015–2019; released 2026.*
+
 A cut-cell finite volume method for the incompressible Navier-Stokes equations on staggered (MAC) Cartesian grids in which kinetic energy is conserved by construction. The discrete divergence is the negative transpose of the discrete gradient (summation by parts), so the Laplacian is symmetric negative definite and the convection operator is skew-symmetric for any cut-cell geometry. Energy stability then follows from the energy method for arbitrary immersed boundaries, with a nearest-neighbour stencil and no special-case logic for how a cell is cut. Flow past a cylinder at Re = 100 gives a mean drag coefficient of 1.35 ± 0.004 and a Strouhal number of 0.166, both inside the published experimental and numerical range; full cells converge at second order in L<sub>1</sub> and L<sub>2</sub> for scalar transport, Taylor-Green and Taylor-Couette flow.
 
 ## Results
